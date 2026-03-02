@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quatra Blend – B Max Specs</title>
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0B1220" />
+
+  <style>
+    :root{
+      --bg:#0B1220;
+      --card:rgba(255,255,255,.06);
+      --stroke:rgba(255,255,255,.12);
+      --text:#E5E7EB;
+      --muted:rgba(229,231,235,.72);
+      --accent:#F59E0B;
+      --accent2:#FBBF24;
+      --good:#34D399;
+      --bad:#FB7185;
+      --warn:#FBBF24;
+      --shadow:0 18px 50px rgba(0,0,0,.45);
+      --r:18px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(1100px 600px at 30% -10%, rgba(245,158,11,.18), transparent 60%),
+        radial-gradient(900px 500px at 95% 10%, rgba(251,191,36,.12), transparent 55%),
+        var(--bg);
+      color:var(--text);
+    }
+    .wrap{ max-width:980px; margin:0 auto; padding:14px; }
+
+    /* Top bar */
+    .topbar{ display:flex; align-items:center; gap:12px; margin:8px 0 12px; }
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      display:flex; align-items:center; justify-content:center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+    .logo svg{ width:34px; height:34px; display:block; }
+    .title{ display:flex; flex-direction:column; line-height:1.1; }
+    .title b{ font-size:16px; }
+    .title span{ font-size:12px; color:var(--muted); margin-top:3px; }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius:var(--r);
+      padding:12px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Inputs */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:10px;
+      margin-bottom:12px;
+    }
+    label{ display:block; font-size:12px; color:var(--muted); margin:2px 0 6px; }
+    input{
+      width:100%;
+      padding:12px 10px;
+      font-size:16px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(0,0,0,.28);
+      color:var(--text);
+      outline:none;
+    }
+    input:focus{
+      border-color: rgba(245,158,11,.75);
+      box-shadow: 0 0 0 4px rgba(245,158,11,.14);
+    }
+
+    /* Buttons */
+    .btnrow{ display:flex; gap:10px; margin-top:12px; }
+    button{
+      flex:1;
+      padding:13px 12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.16);
+      background:rgba(245,158,11,.22);
+      color:var(--text);
+      font-size:14px;
+      font-weight:900;
+      cursor:pointer;
+    }
+    button.secondary{ background:rgba(255,255,255,.06); }
+    button:active{ transform: translateY(1px); }
+
+    /* Alerts */
+    .badbox{
+      margin: 10px 0 12px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(251,113,133,.35);
+      background: rgba(251,113,133,.10);
+      color: rgba(229,231,235,.92);
+      font-size:12px;
+      line-height:1.35;
+      display:none;
+    }
+
+    /* Detail table */
+    .tableWrap{
+      overflow:auto;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);
+    }
+    table{ width:100%; border-collapse:collapse; min-width:760px; }
+    th, td{
+      padding:10px 10px;
+      border-bottom:1px dashed rgba(255,255,255,.12);
+      vertical-align:middle;
+      font-size:13px;
+    }
+    th{
+      text-align:left;
+      color:rgba(229,231,235,.85);
+      font-size:12px;
+      position:sticky; top:0;
+      background:rgba(11,18,32,.92);
+      backdrop-filter: blur(8px);
+      z-index:2;
+      border-bottom:1px solid rgba(255,255,255,.12);
+      white-space:nowrap;
+    }
+    .num{ text-align:right; white-space:nowrap; }
+    .aInput{
+      width: 88px;
+      padding: 10px 8px;
+      font-size: 14px;
+      border-radius: 12px;
+    }
+    .ok{ color:var(--good); font-weight:900; }
+    .bad{ color:var(--bad); font-weight:900; }
+    .muted{ color:var(--muted); }
+
+    /* QUICK VIEW (1 iPhone screen) */
+    .quickShell{
+      padding:10px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.16);
+    }
+
+    .qTop{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:8px;
+      margin-bottom:10px;
+    }
+    .qCard{
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);
+      padding:10px;
+      min-height:70px;
+    }
+    .qCard .k{ font-size:11px; color:var(--muted); }
+    .qCard .v{ font-size:18px; font-weight:900; margin-top:2px; }
+    .qCard .s{ font-size:11px; color:rgba(229,231,235,.80); margin-top:4px; line-height:1.25; }
+
+    .qCard.emph{
+      border:1px solid rgba(245,158,11,.35);
+      background: rgba(245,158,11,.10);
+    }
+    .qCard.emph .v{ color:rgba(251,191,36,.98); }
+
+    .qSpecs{
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.18);
+      padding:10px;
+    }
+    .qSpecsTitle{
+      display:flex; justify-content:space-between; align-items:baseline;
+      margin-bottom:8px;
+    }
+    .qSpecsTitle .t{ font-weight:900; }
+    .qSpecsTitle .sub{ font-size:11px; color:var(--muted); }
+
+    .qGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:6px 10px;
+    }
+    .qRow{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding:6px 0;
+      border-bottom:1px dashed rgba(255,255,255,.10);
+    }
+    .qRow:nth-last-child(-n+2){ border-bottom:none; } /* last rows in 2-col grid may vary; ok */
+
+    .qName{ font-size:12px; color:rgba(229,231,235,.92); }
+    .qVal{ font-size:12px; font-weight:900; color:rgba(229,231,235,.98); }
+
+    .qVal.ok{ color:var(--good); }
+    .qVal.bad{ color:var(--bad); }
+    .qVal.na{ color:var(--muted); font-weight:800; }
+
+    .hint{
+      margin-top:10px; font-size:12px; color:rgba(229,231,235,.6); line-height:1.35;
+    }
+    code{ color:rgba(251,191,36,.95); font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace; }
+
+    @media (max-width:860px){
+      .grid{ grid-template-columns: 1fr; }
+      .qTop{ grid-template-columns: 1fr 1fr; }
+      .qCard{ min-height:74px; }
+      .qGrid{ grid-template-columns: 1fr 1fr; } /* keep 2 cols on iPhone */
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="logo" aria-hidden="true">
+        <!-- Quatra logo (inline SVG) -->
+        <svg viewBox="0 0 100 100" role="img" aria-label="Quatra logo">
+          <defs>
+            <linearGradient id="gY" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FBBF24"/>
+              <stop offset="1" stop-color="#F59E0B"/>
+            </linearGradient>
+            <linearGradient id="gG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0F766E"/>
+              <stop offset="1" stop-color="#065F46"/>
+            </linearGradient>
+            <linearGradient id="gS" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#A7B0AA"/>
+              <stop offset="1" stop-color="#7A8A83"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(50 50)">
+            <path d="M0,-38 C12,-38 20,-26 16,-14 C12,-2 -12,-2 -16,-14 C-20,-26 -12,-38 0,-38Z" fill="url(#gY)"/>
+            <g transform="rotate(60)">
+              <path d="M0,-38 C12,-38 20,-26 16,-14 C12,-2 -12,-2 -16,-14 C-20,-26 -12,-38 0,-38Z" fill="url(#gY)"/>
+            </g>
+            <g transform="rotate(120)">
+              <path d="M0,-38 C12,-38 20,-26 16,-14 C12,-2 -12,-2 -16,-14 C-20,-26 -12,-38 0,-38Z" fill="url(#gY)"/>
+            </g>
+            <g transform="rotate(180)">
+              <path d="M0,-38 C12,-38 20,-26 16,-14 C12,-2 -12,-2 -16,-14 C-20,-26 -12,-38 0,-38Z" fill="url(#gS)"/>
+            </g>
+            <g transform="rotate(240)">
+              <path d="M0,-38 C12,-38 20,-26 16,-14 C12,-2 -12,-2 -16,-14 C-20,-26 -12,-38 0,-38Z" fill="url(#gG)"/>
+            </g>
+            <g transform="rotate(300)">
+              <path d="M0,-38 C12,-38 20,-26 16,-14 C12,-2 -12,-2 -16,-14 C-20,-26 -12,-38 0,-38Z" fill="url(#gG)"/>
+            </g>
+            <circle r="18" fill="#FFFFFF"/>
+          </g>
+        </svg>
+      </div>
+      <div class="title">
+        <b>Quatra Blend – B Max Specs</b>
+        <span>Quick View: volumes + max specs voor partij B (op basis van target FFA)</span>
+      </div>
+    </div>
+
+    <div class="card">
+
+      <div class="grid">
+        <div>
+          <label for="target">Target FFA (default 15)</label>
+          <input id="target" type="number" inputmode="decimal" step="0.01" value="15" />
+        </div>
+        <div>
+          <label for="bFFA">Partij B – avg FFA</label>
+          <input id="bFFA" type="number" inputmode="decimal" step="0.01" placeholder="bv. 20" />
+        </div>
+        <div>
+          <label for="total">Totaal eindhoeveelheid (ton)</label>
+          <input id="total" type="number" inputmode="decimal" step="0.01" placeholder="bv. 2000" />
+        </div>
+      </div>
+
+      <div class="btnrow" style="margin-top:0; margin-bottom:10px;">
+        <button id="toggleView">Quick View</button>
+      </div>
+
+      <!-- QUICK VIEW (1 screen) -->
+      <div id="quickView" class="quickShell" style="display:none; margin-bottom:12px;">
+        <div class="qTop">
+          <div class="qCard emph">
+            <div class="k">TOTAAL (ton)</div>
+            <div class="v" id="q_total">—</div>
+            <div class="s">Eindhoeveelheid</div>
+          </div>
+          <div class="qCard">
+            <div class="k">PARTIJ A low FFA (ton)</div>
+            <div class="v" id="q_aVol">—</div>
+            <div class="s" id="q_aPct">—</div>
+          </div>
+          <div class="qCard emph">
+            <div class="k">PARTIJ B (ton)</div>
+            <div class="v" id="q_bVol">—</div>
+            <div class="s" id="q_bPct">—</div>
+          </div>
+        </div>
+
+        <div class="qSpecs">
+          <div class="qSpecsTitle">
+            <div class="t">Max specs voor partij B</div>
+            <div class="sub">bij blend naar exact target FFA</div>
+          </div>
+          <div class="qGrid" id="q_specsGrid"></div>
+        </div>
+      </div>
+
+      <div id="problem" class="badbox"></div>
+
+      <!-- DETAIL VIEW (table) -->
+      <div class="tableWrap" id="tableWrap">
+        <table aria-label="Detail: max specs voor partij B bij target FFA">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th class="num">Limiet mix</th>
+              <th class="num">A</th>
+              <th class="num">Max B toegestaan</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="btnrow">
+        <button class="secondary" id="resetA">Reset standaard A</button>
+        <button id="copy">Kopieer</button>
+      </div>
+
+      <div class="hint">
+        <code>x = (Target − A_FFA) / (B_FFA − A_FFA)</code> &nbsp;en&nbsp;
+        <code>B_max = (Limiet − A·(1−x)) / x</code> (als x&gt;0).
+      </div>
+    </div>
+  </div>
+
+<script>
+  const KEY = "quatra_bmax_target_quick_v2";
+
+  // NOTE: Names as requested in quick view
+  const SPECS = [
+    { key:"ffa",     name:"FFA",                        limit:15,  aDefault:5,  isFFA:true },
+    { key:"miu",     name:"MIU",                        limit:2,   aDefault:1 },
+    { key:"sulphur", name:"Sulphur",                    limit:50,  aDefault:15 },
+    { key:"tchlor",  name:"total chlorides",            limit:65,  aDefault:30 },
+    { key:"corg",    name:"Chlorine, Organic",          limit:35,  aDefault:15 },
+    { key:"cinorg",  name:"Chlorine, Inorganic",        limit:30,  aDefault:15 },
+    { key:"pe",      name:"Polyethylene type polymers", limit:50,  aDefault:20 },
+    { key:"n",       name:"Nitrogen content",           limit:150, aDefault:100 },
+    { key:"metals",  name:"Total Metals",               limit:150, aDefault:20 },
+    { key:"p",       name:"Phosphorus",                 limit:275, aDefault:20 },
+    { key:"sterol",  name:"Sterol Content",             limit:1,   aDefault:1 },
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const isNum = (x) => Number.isFinite(x);
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+
+  function fmt(n, d=2){
+    if(!isNum(n)) return "—";
+    return n.toLocaleString("nl-BE",{minimumFractionDigits:d, maximumFractionDigits:d});
+  }
+  function fmt2(n){
+    if(!isNum(n)) return "—";
+    // compact: drop ,00
+    return fmt(n,2).replace(/,00$/,'');
+  }
+  function fmtPct(x){
+    if(!isNum(x)) return "—";
+    return fmt(x*100,2) + "%";
+  }
+
+  function loadState(){
+    try { return JSON.parse(localStorage.getItem(KEY) || "{}"); }
+    catch { return {}; }
+  }
+  function saveState(state){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+  }
+
+  function buildDetailTable(){
+    const tb = $("tbody");
+    tb.innerHTML = "";
+
+    const state = loadState();
+    const aVals = state.aVals || {};
+
+    for(const s of SPECS){
+      const tr = document.createElement("tr");
+
+      const tdName = document.createElement("td");
+      tdName.textContent = s.name;
+      tr.appendChild(tdName);
+
+      const tdLim = document.createElement("td");
+      tdLim.className = "num";
+      tdLim.textContent = fmt2(s.limit);
+      tr.appendChild(tdLim);
+
+      const tdA = document.createElement("td");
+      tdA.className = "num";
+      const inA = document.createElement("input");
+      inA.className = "aInput";
+      inA.type = "number";
+      inA.inputMode = "decimal";
+      inA.step = "0.01";
+      inA.dataset.key = s.key;
+      inA.value = (aVals[s.key] ?? s.aDefault);
+      tdA.appendChild(inA);
+      tr.appendChild(tdA);
+
+      const tdBmax = document.createElement("td");
+      tdBmax.className = "num";
+      tdBmax.id = `bmax_${s.key}`;
+      tdBmax.textContent = "—";
+      tr.appendChild(tdBmax);
+
+      const tdStatus = document.createElement("td");
+      tdStatus.id = `status_${s.key}`;
+      tdStatus.innerHTML = `<small class="muted">—</small>`;
+      tr.appendChild(tdStatus);
+
+      tb.appendChild(tr);
+    }
+
+    tb.querySelectorAll("input").forEach(inp => {
+      inp.addEventListener("input", () => { persist(); compute(); });
+    });
+  }
+
+  function buildQuickSpecsGrid(){
+    const g = $("q_specsGrid");
+    g.innerHTML = "";
+    for(const s of SPECS){
+      const row = document.createElement("div");
+      row.className = "qRow";
+      row.id = `qrow_${s.key}`;
+
+      const nm = document.createElement("div");
+      nm.className = "qName";
+      nm.textContent = s.name;
+
+      const val = document.createElement("div");
+      val.className = "qVal na";
+      val.id = `q_bmax_${s.key}`;
+      val.textContent = "—";
+
+      row.appendChild(nm);
+      row.appendChild(val);
+      g.appendChild(row);
+    }
+  }
+
+  function persist(){
+    const state = loadState();
+    state.aVals = state.aVals || {};
+    for(const s of SPECS){
+      const el = document.querySelector(`input[data-key="${s.key}"]`);
+      state.aVals[s.key] = el ? el.value : "";
+    }
+    state.target = $("target").value ?? "";
+    state.bFFA = $("bFFA").value ?? "";
+    state.total = $("total").value ?? "";
+    state.quickMode = quickMode ? 1 : 0;
+    saveState(state);
+  }
+
+  function restore(){
+    const state = loadState();
+    if(state.target != null && state.target !== "") $("target").value = state.target;
+    if(state.bFFA != null) $("bFFA").value = state.bFFA;
+    if(state.total != null) $("total").value = state.total;
+    if(state.quickMode === 1) { quickMode = true; applyViewMode(); }
+  }
+
+  function getA(key){
+    const el = document.querySelector(`input[data-key="${key}"]`);
+    return el ? parseFloat(el.value) : NaN;
+  }
+
+  function showProblem(html){
+    const box = $("problem");
+    box.style.display = "block";
+    box.innerHTML = html;
+  }
+  function hideProblem(){
+    const box = $("problem");
+    box.style.display = "none";
+    box.innerHTML = "";
+  }
+
+  function clearAll(){
+    // quick top
+    $("q_total").textContent = "—";
+    $("q_aVol").textContent = "—";
+    $("q_bVol").textContent = "—";
+    $("q_aPct").textContent = "—";
+    $("q_bPct").textContent = "—";
+    // quick specs
+    for(const s of SPECS){
+      const q = $(`q_bmax_${s.key}`);
+      if(q){ q.textContent = "—"; q.className = "qVal na"; }
+      const d1 = $(`bmax_${s.key}`); if(d1) d1.textContent = "—";
+      const d2 = $(`status_${s.key}`); if(d2) d2.innerHTML = `<small class="muted">—</small>`;
+    }
+  }
+
+  function setQuickTop(total, x){
+    if(isNum(total) && total > 0){
+      const bVol = x * total;
+      const aVol = (1-x) * total;
+      $("q_total").textContent = fmt(total,2);
+      $("q_aVol").textContent = fmt(aVol,2);
+      $("q_bVol").textContent = fmt(bVol,2);
+      $("q_aPct").textContent = (isNum(x) ? `${fmtPct(1-x)} van totaal` : "—");
+      $("q_bPct").textContent = (isNum(x) ? `${fmtPct(x)} van totaal` : "—");
+    } else {
+      $("q_total").textContent = "—";
+      $("q_aVol").textContent = "—";
+      $("q_bVol").textContent = "—";
+      $("q_aPct").textContent = "Vul totaal in (ton)";
+      $("q_bPct").textContent = "Vul totaal in (ton)";
+    }
+  }
+
+  function setSpecOutputs(specKey, bMax, status){
+    // detail
+    const dB = $(`bmax_${specKey}`);
+    const dS = $(`status_${specKey}`);
+    if(dB) dB.textContent = fmt2(bMax);
+    if(dS){
+      if(status === "OK") dS.innerHTML = `<span class="ok">OK</span>`;
+      else if(status === "B ingevuld") dS.innerHTML = `<span class="ok">B ingevuld</span>`;
+      else dS.innerHTML = `<span class="bad">ONMOGELIJK</span>`;
+    }
+    // quick
+    const q = $(`q_bmax_${specKey}`);
+    if(q){
+      if(status === "OK" || status === "B ingevuld"){
+        q.textContent = fmt2(bMax);
+        q.className = "qVal ok";
+      } else {
+        q.textContent = "ONMOG";
+        q.className = "qVal bad";
+      }
+    }
+  }
+
+  function compute(){
+    hideProblem();
+
+    const target = parseFloat($("target").value);
+    const bFFA = parseFloat($("bFFA").value);
+    const total = parseFloat($("total").value);
+    const aFFA = getA("ffa");
+
+    if(!isNum(target) || !isNum(aFFA) || !isNum(bFFA)){
+      clearAll();
+      setQuickTop(total, NaN);
+      return;
+    }
+
+    if(bFFA === aFFA){
+      clearAll();
+      setQuickTop(total, NaN);
+      showProblem(`<b>Onmogelijk</b>: A_FFA = B_FFA. Mengen verandert FFA niet.`);
+      return;
+    }
+
+    const x = (target - aFFA) / (bFFA - aFFA);
+
+    if(x < 0 || x > 1){
+      clearAll();
+      setQuickTop(total, NaN);
+      showProblem(`<b>Onmogelijk exact ${fmt(target,2)} FFA</b>: x ligt buiten 0–100% (x=${fmtPct(x)}).`);
+      return;
+    }
+
+    setQuickTop(total, x);
+
+    if(Math.abs(x) < 1e-12){
+      clearAll();
+      setQuickTop(total, x);
+      showProblem(`<b>Let op</b>: x = 0%. Partij A is al exact target FFA. Elke toevoeging van B verandert FFA.`);
+      return;
+    }
+
+    const baseFactor = (1 - x);
+
+    for(const s of SPECS){
+      const a = getA(s.key);
+      if(!isNum(a)){
+        // quick + detail: show "—"
+        const q = $(`q_bmax_${s.key}`); if(q){ q.textContent = "—"; q.className = "qVal na"; }
+        const dB = $(`bmax_${s.key}`); if(dB) dB.textContent = "—";
+        const dS = $(`status_${s.key}`); if(dS) dS.innerHTML = `<small class="muted">Vul A</small>`;
+        continue;
+      }
+
+      if(s.key === "ffa"){
+        // for FFA: B is fixed by user input
+        setSpecOutputs("ffa", bFFA, "B ingevuld");
+        continue;
+      }
+
+      // B_max = (limit - A*(1-x)) / x
+      const bMax = (s.limit - a * baseFactor) / x;
+
+      if(bMax < -1e-9){
+        setSpecOutputs(s.key, bMax, "ONMOGELIJK");
+      } else if (bMax < 0){
+        setSpecOutputs(s.key, bMax, "ONMOGELIJK");
+      } else {
+        setSpecOutputs(s.key, bMax, "OK");
+      }
+    }
+  }
+
+  function resetA(){
+    for(const s of SPECS){
+      const el = document.querySelector(`input[data-key="${s.key}"]`);
+      if(el) el.value = s.aDefault;
+    }
+    persist(); compute();
+  }
+
+  async function copyOut(){
+    const target = $("target").value;
+    const bFFA = $("bFFA").value;
+    const total = $("total").value;
+
+    const lines = [];
+    lines.push("Quatra Blend – Quick View");
+    lines.push(`Target FFA: ${target || "—"}`);
+    lines.push(`B avg FFA: ${bFFA || "—"}`);
+    lines.push(`Totaal (ton): ${total || "—"}`);
+    lines.push(`A (ton): ${$("q_aVol").textContent} | B (ton): ${$("q_bVol").textContent}`);
+    lines.push("");
+    lines.push("Max specs partij B:");
+    for(const s of SPECS){
+      const v = $(`q_bmax_${s.key}`)?.textContent ?? "—";
+      lines.push(`- ${s.name}: ${v}`);
+    }
+
+    try{
+      await navigator.clipboard.writeText(lines.join("\n"));
+      showProblem(`<span class="ok">Gekopieerd.</span>`);
+      setTimeout(hideProblem, 900);
+    }catch{
+      showProblem(`<b>Kopiëren niet toegestaan</b> (iOS-permissie).`);
+    }
+  }
+
+  /* View toggle */
+  let quickMode = false;
+  function applyViewMode(){
+    $("quickView").style.display = quickMode ? "block" : "none";
+    $("tableWrap").style.display = quickMode ? "none" : "block";
+    $("toggleView").textContent = quickMode ? "Detail View" : "Quick View";
+  }
+  $("toggleView").addEventListener("click", () => {
+    quickMode = !quickMode;
+    applyViewMode();
+    persist();
+  });
+
+  // Init
+  buildDetailTable();
+  buildQuickSpecsGrid();
+  restore();
+  applyViewMode();
+  compute();
+
+  ["target","bFFA","total"].forEach(id=>{
+    $(id).addEventListener("input", () => { persist(); compute(); });
+  });
+  $("resetA").addEventListener("click", resetA);
+  $("copy").addEventListener("click", copyOut);
+</script>
+</body>
+</html>
